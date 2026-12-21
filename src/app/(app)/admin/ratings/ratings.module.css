@@ -1,0 +1,20 @@
+.bg { position: fixed; inset: 0; background: rgba(5, 43, 37, .45); display: grid; place-items: center; padding: 12px; z-index: 50; overflow-y: auto; }
+.modal { position: relative; background: #fff; border-radius: 12px; padding: 20px; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; }
+.wide { max-width: 720px; }
+.close { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack label, .two label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; font-weight: 600; }
+.stack input, .two input, .two select, .optRow input { padding: 8px; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; width: 100%; }
+.two { display: grid; grid-template-columns: 1fr 200px; gap: 12px; }
+.optRow { display: grid; grid-template-columns: 24px 1fr 90px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.head { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+.badge { background: var(--accent); color: #fff; border-radius: 8px; min-width: 30px; height: 30px; display: inline-grid; place-items: center; font-weight: 700; }
+.field { border-top: 1px solid var(--line); padding: 12px 0; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; margin-top: 8px; font-size: .88rem; }
+.opt { display: flex; gap: 8px; justify-content: space-between; }
+.danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.small { padding: 5px 10px; font-size: .82rem; }
+@media (max-width: 600px) { .two { grid-template-columns: 1fr; } .optRow { grid-template-columns: 20px 1fr 70px; } .optRow .row { grid-column: 1 / -1; } }

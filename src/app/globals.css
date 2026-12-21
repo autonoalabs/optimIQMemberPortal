@@ -1,0 +1,41 @@
+:root {
+  --rail: #062d27;
+  --rail-2: #07382f;
+  --accent: #27836e;
+  --accent-dark: #1b755e;
+  --canvas: #f5f8f6;
+  --ink: #153a31;
+  --muted: #71827d;
+  --line: #dbe7e2;
+  --danger: #b3261e;
+  --warn: #9a6700;
+  --ok: #1a7f4b;
+  --forest: #062f29;
+  --teal-soft: #e1f3ec;
+  --shadow: 0 12px 32px rgba(8,47,41,.06);
+  --shell-sidebar-width: 272px;
+  --shell-mark-size: 44px;
+  --type-body: 15px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+a { color: var(--accent-dark); }
+button, input, select, textarea { font: inherit; }
+
+img, svg, video { max-width: 100%; height: auto; }
+input, select, textarea { max-width: 100%; }
+@media (max-width: 600px) { input, select, textarea { font-size: 16px; } }
+
+button[aria-busy='true']::before { content: ''; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: btnspin .7s linear infinite; }
+@keyframes btnspin { to { transform: rotate(360deg); } }
+
+h1, h2, h3 { color: var(--forest); letter-spacing: -.02em; }
+h1 { letter-spacing: -.045em; }
+body.navigation-open { overflow: hidden; }

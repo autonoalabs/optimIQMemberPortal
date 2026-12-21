@@ -1,0 +1,1579 @@
+{
+ "fields": [
+  {
+   "id": "A01",
+   "cat": "A",
+   "name": "Engagement Type",
+   "tier": "Must Have",
+   "w": [
+    2.213369,
+    1.621271,
+    2.343018
+   ],
+   "active": true
+  },
+  {
+   "id": "A02",
+   "cat": "A",
+   "name": "Availability to Start",
+   "tier": "Luxury",
+   "w": [
+    1.328021,
+    0.972763,
+    1.405811
+   ],
+   "active": true
+  },
+  {
+   "id": "A03",
+   "cat": "A",
+   "name": "Professional References",
+   "tier": "Good to Have",
+   "w": [
+    1.770695,
+    1.297017,
+    1.874414
+   ],
+   "active": true
+  },
+  {
+   "id": "A04",
+   "cat": "A",
+   "name": "Right to Work / Documentation",
+   "tier": "Must Have",
+   "w": [
+    1.770695,
+    1.297017,
+    1.874414
+   ],
+   "active": true
+  },
+  {
+   "id": "A05",
+   "cat": "A",
+   "name": "Conflict of Interest / Non-compete",
+   "tier": "Must Have",
+   "w": [
+    1.770695,
+    1.297017,
+    1.874414
+   ],
+   "active": true
+  },
+  {
+   "id": "B01",
+   "cat": "B",
+   "name": "Highest Qualification",
+   "tier": "Must Have",
+   "w": [
+    3.320053,
+    2.594034,
+    4.217432
+   ],
+   "active": true
+  },
+  {
+   "id": "B02",
+   "cat": "B",
+   "name": "Field Relevance to Domain",
+   "tier": "Good to Have",
+   "w": [
+    2.766711,
+    2.161695,
+    3.514527
+   ],
+   "active": true
+  },
+  {
+   "id": "B03",
+   "cat": "B",
+   "name": "Professional Certifications (role/domain)",
+   "tier": "Good to Have",
+   "w": [
+    2.766711,
+    2.161695,
+    3.514527
+   ],
+   "active": true
+  },
+  {
+   "id": "B04",
+   "cat": "B",
+   "name": "Institution Pedigree & Academic Record",
+   "tier": "Luxury",
+   "w": [
+    2.213369,
+    1.729356,
+    2.811621
+   ],
+   "active": true
+  },
+  {
+   "id": "C01",
+   "cat": "C",
+   "name": "Total Years of Industry Experience",
+   "tier": "Must Have",
+   "w": [
+    4.150066,
+    5.404237,
+    3.807404
+   ],
+   "active": true
+  },
+  {
+   "id": "C02",
+   "cat": "C",
+   "name": "Highest Seniority Reached",
+   "tier": "Must Have",
+   "w": [
+    4.150066,
+    5.404237,
+    3.807404
+   ],
+   "active": true
+  },
+  {
+   "id": "C03",
+   "cat": "C",
+   "name": "Sector / Domain Depth",
+   "tier": "Must Have",
+   "w": [
+    3.320053,
+    4.32339,
+    3.045923
+   ],
+   "active": true
+  },
+  {
+   "id": "C04",
+   "cat": "C",
+   "name": "Relevance to Target Industries",
+   "tier": "Must Have",
+   "w": [
+    3.320053,
+    4.32339,
+    3.045923
+   ],
+   "active": true
+  },
+  {
+   "id": "C05",
+   "cat": "C",
+   "name": "Currency of Experience",
+   "tier": "Good to Have",
+   "w": [
+    1.660027,
+    2.161695,
+    1.522962
+   ],
+   "active": true
+  },
+  {
+   "id": "D01",
+   "cat": "D",
+   "name": "Years in Consulting / Advisory",
+   "tier": "Must Have",
+   "w": [
+    4.98008,
+    4.863813,
+    3.807404
+   ],
+   "active": true
+  },
+  {
+   "id": "D02",
+   "cat": "D",
+   "name": "Consulting Firm Pedigree",
+   "tier": "Must Have",
+   "w": [
+    3.984064,
+    3.891051,
+    3.045923
+   ],
+   "active": true
+  },
+  {
+   "id": "D03",
+   "cat": "D",
+   "name": "Engagement Types Led",
+   "tier": "Must Have",
+   "w": [
+    3.984064,
+    3.891051,
+    3.045923
+   ],
+   "active": true
+  },
+  {
+   "id": "D04",
+   "cat": "D",
+   "name": "Client Seniority Engaged",
+   "tier": "Must Have",
+   "w": [
+    3.984064,
+    3.891051,
+    3.045923
+   ],
+   "active": true
+  },
+  {
+   "id": "D05",
+   "cat": "D",
+   "name": "Billable Consulting Days (last 12 months)",
+   "tier": "Good to Have",
+   "w": [
+    2.988048,
+    2.918288,
+    2.284442
+   ],
+   "active": true
+  },
+  {
+   "id": "E01",
+   "cat": "E",
+   "name": "Documented Case Studies",
+   "tier": "Must Have",
+   "w": [
+    4.150066,
+    4.593601,
+    4.393158
+   ],
+   "active": true
+  },
+  {
+   "id": "E02",
+   "cat": "E",
+   "name": "Scale of Largest Project",
+   "tier": "Must Have",
+   "w": [
+    3.320053,
+    3.674881,
+    3.514527
+   ],
+   "active": true
+  },
+  {
+   "id": "E03",
+   "cat": "E",
+   "name": "Measurable Outcomes / ROI Delivered",
+   "tier": "Must Have",
+   "w": [
+    4.150066,
+    4.593601,
+    4.393158
+   ],
+   "active": true
+  },
+  {
+   "id": "E04",
+   "cat": "E",
+   "name": "Marquee / Blue-chip Clients",
+   "tier": "Good to Have",
+   "w": [
+    2.49004,
+    2.756161,
+    2.635895
+   ],
+   "active": true
+  },
+  {
+   "id": "E05",
+   "cat": "E",
+   "name": "Thought Leadership / IP",
+   "tier": "Luxury",
+   "w": [
+    2.49004,
+    2.756161,
+    2.635895
+   ],
+   "active": true
+  },
+  {
+   "id": "F01",
+   "cat": "F",
+   "name": "Nationality / Origin Market Fit (Vision 2030 policy factor)",
+   "tier": "Luxury",
+   "w": [
+    2.656042,
+    1.945525,
+    2.811621
+   ],
+   "active": true
+  },
+  {
+   "id": "F02",
+   "cat": "F",
+   "name": "Languages Known",
+   "tier": "Good to Have",
+   "w": [
+    1.947764,
+    1.426719,
+    2.061856
+   ],
+   "active": true
+  },
+  {
+   "id": "F03",
+   "cat": "F",
+   "name": "Readiness to Travel",
+   "tier": "Good to Have",
+   "w": [
+    1.593625,
+    1.167315,
+    1.686973
+   ],
+   "active": true
+  },
+  {
+   "id": "F04",
+   "cat": "F",
+   "name": "Work Mode Flexibility",
+   "tier": "Luxury",
+   "w": [
+    1.947764,
+    1.426719,
+    2.061856
+   ],
+   "active": true
+  },
+  {
+   "id": "G01",
+   "cat": "G",
+   "name": "KSA / GCC Work Experience",
+   "tier": "Must Have",
+   "w": [
+    2.988048,
+    3.242542,
+    2.811621
+   ],
+   "active": true
+  },
+  {
+   "id": "G02",
+   "cat": "G",
+   "name": "Vision 2030 / Giga-project Familiarity",
+   "tier": "Good to Have",
+   "w": [
+    2.49004,
+    2.702118,
+    2.343018
+   ],
+   "active": true
+  },
+  {
+   "id": "G03",
+   "cat": "G",
+   "name": "Local Network / Client Relationships",
+   "tier": "Good to Have",
+   "w": [
+    1.992032,
+    2.161695,
+    1.874414
+   ],
+   "active": true
+  },
+  {
+   "id": "G04",
+   "cat": "G",
+   "name": "Cultural & Regulatory Fluency (incl. Arabic Proficiency)",
+   "tier": "Good to Have",
+   "w": [
+    2.49004,
+    2.702118,
+    2.343018
+   ],
+   "active": true
+  },
+  {
+   "id": "H01",
+   "cat": "H",
+   "name": "Virtual / Remote Delivery Readiness",
+   "tier": "Good to Have",
+   "w": [
+    1.770695,
+    1.729356,
+    2.108716
+   ],
+   "active": true
+  },
+  {
+   "id": "H02",
+   "cat": "H",
+   "name": "Technology & AI Fluency",
+   "tier": "Good to Have",
+   "w": [
+    1.770695,
+    1.729356,
+    2.108716
+   ],
+   "active": true
+  },
+  {
+   "id": "H03",
+   "cat": "H",
+   "name": "Compliance & Risk Readiness (Insurance + NDA/Data)",
+   "tier": "Must Have",
+   "w": [
+    2.656042,
+    2.594034,
+    3.163074
+   ],
+   "active": true
+  },
+  {
+   "id": "H04",
+   "cat": "H",
+   "name": "Commercial & Platform Track Record (Rate + Platform Rating)",
+   "tier": "Good to Have",
+   "w": [
+    2.656042,
+    2.594034,
+    3.163074
+   ],
+   "active": true
+  }
+ ],
+ "options": [
+  {
+   "field": "A01",
+   "id": "A01-1",
+   "label": "Full-time Freelancer (dedicated)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "A01",
+   "id": "A01-2",
+   "label": "Part-time Freelancer",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "A01",
+   "id": "A01-3",
+   "label": "Project-based / Occasional",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "A01",
+   "id": "A01-4",
+   "label": "Employed elsewhere, limited",
+   "rating": 0.25,
+   "order": 4
+  },
+  {
+   "field": "A01",
+   "id": "A01-5",
+   "label": "Not currently available",
+   "rating": 0.0,
+   "order": 5
+  },
+  {
+   "field": "A02",
+   "id": "A02-1",
+   "label": "Immediate",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "A02",
+   "id": "A02-2",
+   "label": "Within 2 weeks",
+   "rating": 0.8,
+   "order": 2
+  },
+  {
+   "field": "A02",
+   "id": "A02-3",
+   "label": "Within 1 month",
+   "rating": 0.6,
+   "order": 3
+  },
+  {
+   "field": "A02",
+   "id": "A02-4",
+   "label": "1 to 3 months",
+   "rating": 0.3,
+   "order": 4
+  },
+  {
+   "field": "A02",
+   "id": "A02-5",
+   "label": "More than 3 months",
+   "rating": 0.1,
+   "order": 5
+  },
+  {
+   "field": "A03",
+   "id": "A03-1",
+   "label": "4 or more verifiable",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "A03",
+   "id": "A03-2",
+   "label": "2 to 3",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "A03",
+   "id": "A03-3",
+   "label": "1",
+   "rating": 0.4,
+   "order": 3
+  },
+  {
+   "field": "A03",
+   "id": "A03-4",
+   "label": "None yet",
+   "rating": 0.0,
+   "order": 4
+  },
+  {
+   "field": "A04",
+   "id": "A04-1",
+   "label": "Complete & valid",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "A04",
+   "id": "A04-2",
+   "label": "Minor pending items",
+   "rating": 0.6,
+   "order": 2
+  },
+  {
+   "field": "A04",
+   "id": "A04-3",
+   "label": "Significant gaps",
+   "rating": 0.2,
+   "order": 3
+  },
+  {
+   "field": "A04",
+   "id": "A04-4",
+   "label": "Not eligible",
+   "rating": 0.0,
+   "order": 4
+  },
+  {
+   "field": "A05",
+   "id": "A05-1",
+   "label": "Fully clear",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "A05",
+   "id": "A05-2",
+   "label": "Minor, manageable",
+   "rating": 0.6,
+   "order": 2
+  },
+  {
+   "field": "A05",
+   "id": "A05-3",
+   "label": "Significant restrictions",
+   "rating": 0.2,
+   "order": 3
+  },
+  {
+   "field": "A05",
+   "id": "A05-4",
+   "label": "Active conflict",
+   "rating": 0.0,
+   "order": 4
+  },
+  {
+   "field": "B01",
+   "id": "B01-1",
+   "label": "Doctorate (PhD / DBA)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "B01",
+   "id": "B01-2",
+   "label": "Post Graduate (Master's / MBA)",
+   "rating": 0.85,
+   "order": 2
+  },
+  {
+   "field": "B01",
+   "id": "B01-3",
+   "label": "Professional degree (CA / CFA etc.)",
+   "rating": 0.8,
+   "order": 3
+  },
+  {
+   "field": "B01",
+   "id": "B01-4",
+   "label": "Graduate (Bachelor's)",
+   "rating": 0.6,
+   "order": 4
+  },
+  {
+   "field": "B01",
+   "id": "B01-5",
+   "label": "Diploma / Below",
+   "rating": 0.3,
+   "order": 5
+  },
+  {
+   "field": "B02",
+   "id": "B02-1",
+   "label": "Directly relevant",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "B02",
+   "id": "B02-2",
+   "label": "Closely related",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "B02",
+   "id": "B02-3",
+   "label": "Broadly related",
+   "rating": 0.45,
+   "order": 3
+  },
+  {
+   "field": "B02",
+   "id": "B02-4",
+   "label": "Unrelated",
+   "rating": 0.15,
+   "order": 4
+  },
+  {
+   "field": "B03",
+   "id": "B03-1",
+   "label": "4 or more",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "B03",
+   "id": "B03-2",
+   "label": "2 to 3",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "B03",
+   "id": "B03-3",
+   "label": "1",
+   "rating": 0.45,
+   "order": 3
+  },
+  {
+   "field": "B03",
+   "id": "B03-4",
+   "label": "None",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "B04",
+   "id": "B04-1",
+   "label": "Tier-1/top institution + distinction-level record",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "B04",
+   "id": "B04-2",
+   "label": "Tier-2/reputed institution + good record (70-85%)",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "B04",
+   "id": "B04-3",
+   "label": "Recognized/accredited institution + average record (60-70%)",
+   "rating": 0.45,
+   "order": 3
+  },
+  {
+   "field": "B04",
+   "id": "B04-4",
+   "label": "Other institution / record not demonstrated",
+   "rating": 0.15,
+   "order": 4
+  },
+  {
+   "field": "C01",
+   "id": "C01-1",
+   "label": "20 years and above",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "C01",
+   "id": "C01-2",
+   "label": "15 to 20 years",
+   "rating": 0.85,
+   "order": 2
+  },
+  {
+   "field": "C01",
+   "id": "C01-3",
+   "label": "10 to 15 years",
+   "rating": 0.65,
+   "order": 3
+  },
+  {
+   "field": "C01",
+   "id": "C01-4",
+   "label": "5 to 10 years",
+   "rating": 0.4,
+   "order": 4
+  },
+  {
+   "field": "C01",
+   "id": "C01-5",
+   "label": "Less than 5 years",
+   "rating": 0.15,
+   "order": 5
+  },
+  {
+   "field": "C02",
+   "id": "C02-1",
+   "label": "C-suite / Partner / MD",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "C02",
+   "id": "C02-2",
+   "label": "Director / VP / GM",
+   "rating": 0.8,
+   "order": 2
+  },
+  {
+   "field": "C02",
+   "id": "C02-3",
+   "label": "Senior Manager",
+   "rating": 0.6,
+   "order": 3
+  },
+  {
+   "field": "C02",
+   "id": "C02-4",
+   "label": "Manager",
+   "rating": 0.4,
+   "order": 4
+  },
+  {
+   "field": "C02",
+   "id": "C02-5",
+   "label": "Executive / Individual contributor",
+   "rating": 0.2,
+   "order": 5
+  },
+  {
+   "field": "C03",
+   "id": "C03-1",
+   "label": "3+ sectors mastered",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "C03",
+   "id": "C03-2",
+   "label": "2 sectors",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "C03",
+   "id": "C03-3",
+   "label": "1 sector (deep)",
+   "rating": 0.55,
+   "order": 3
+  },
+  {
+   "field": "C03",
+   "id": "C03-4",
+   "label": "Generalist, limited depth",
+   "rating": 0.3,
+   "order": 4
+  },
+  {
+   "field": "C04",
+   "id": "C04-1",
+   "label": "High (core target sectors)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "C04",
+   "id": "C04-2",
+   "label": "Medium",
+   "rating": 0.6,
+   "order": 2
+  },
+  {
+   "field": "C04",
+   "id": "C04-3",
+   "label": "Low",
+   "rating": 0.25,
+   "order": 3
+  },
+  {
+   "field": "C05",
+   "id": "C05-1",
+   "label": "Currently active",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "C05",
+   "id": "C05-2",
+   "label": "Within last 1 year",
+   "rating": 0.8,
+   "order": 2
+  },
+  {
+   "field": "C05",
+   "id": "C05-3",
+   "label": "1 to 3 years ago",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "C05",
+   "id": "C05-4",
+   "label": "More than 3 years ago",
+   "rating": 0.2,
+   "order": 4
+  },
+  {
+   "field": "D01",
+   "id": "D01-1",
+   "label": "15 years and above",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "D01",
+   "id": "D01-2",
+   "label": "10 to 15 years",
+   "rating": 0.85,
+   "order": 2
+  },
+  {
+   "field": "D01",
+   "id": "D01-3",
+   "label": "5 to 10 years",
+   "rating": 0.65,
+   "order": 3
+  },
+  {
+   "field": "D01",
+   "id": "D01-4",
+   "label": "2 to 5 years",
+   "rating": 0.4,
+   "order": 4
+  },
+  {
+   "field": "D01",
+   "id": "D01-5",
+   "label": "Less than 2 years",
+   "rating": 0.15,
+   "order": 5
+  },
+  {
+   "field": "D02",
+   "id": "D02-1",
+   "label": "MBB / Big 4 / Global Tier-1",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "D02",
+   "id": "D02-2",
+   "label": "Reputed boutique / regional",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "D02",
+   "id": "D02-3",
+   "label": "Independent / freelance track",
+   "rating": 0.55,
+   "order": 3
+  },
+  {
+   "field": "D02",
+   "id": "D02-4",
+   "label": "No formal consulting background",
+   "rating": 0.25,
+   "order": 4
+  },
+  {
+   "field": "D03",
+   "id": "D03-1",
+   "label": "Strategy + Transformation (end-to-end)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "D03",
+   "id": "D03-2",
+   "label": "Functional / domain projects",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "D03",
+   "id": "D03-3",
+   "label": "Advisory / support role only",
+   "rating": 0.45,
+   "order": 3
+  },
+  {
+   "field": "D03",
+   "id": "D03-4",
+   "label": "Limited exposure",
+   "rating": 0.2,
+   "order": 4
+  },
+  {
+   "field": "D04",
+   "id": "D04-1",
+   "label": "Board / C-suite",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "D04",
+   "id": "D04-2",
+   "label": "Senior management",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "D04",
+   "id": "D04-3",
+   "label": "Mid management",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "D04",
+   "id": "D04-4",
+   "label": "Operational teams",
+   "rating": 0.3,
+   "order": 4
+  },
+  {
+   "field": "D05",
+   "id": "D05-1",
+   "label": "100 days and above",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "D05",
+   "id": "D05-2",
+   "label": "50 to 100 days",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "D05",
+   "id": "D05-3",
+   "label": "20 to 50 days",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "D05",
+   "id": "D05-4",
+   "label": "Less than 20 days",
+   "rating": 0.25,
+   "order": 4
+  },
+  {
+   "field": "D05",
+   "id": "D05-5",
+   "label": "None",
+   "rating": 0.0,
+   "order": 5
+  },
+  {
+   "field": "E01",
+   "id": "E01-1",
+   "label": "7 or more",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "E01",
+   "id": "E01-2",
+   "label": "4 to 6",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "E01",
+   "id": "E01-3",
+   "label": "1 to 3",
+   "rating": 0.45,
+   "order": 3
+  },
+  {
+   "field": "E01",
+   "id": "E01-4",
+   "label": "None",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "E02",
+   "id": "E02-1",
+   "label": "Mega (enterprise / national)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "E02",
+   "id": "E02-2",
+   "label": "Large",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "E02",
+   "id": "E02-3",
+   "label": "Mid-size",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "E02",
+   "id": "E02-4",
+   "label": "Small",
+   "rating": 0.25,
+   "order": 4
+  },
+  {
+   "field": "E03",
+   "id": "E03-1",
+   "label": "Strong, quantified impact",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "E03",
+   "id": "E03-2",
+   "label": "Some quantified results",
+   "rating": 0.65,
+   "order": 2
+  },
+  {
+   "field": "E03",
+   "id": "E03-3",
+   "label": "Anecdotal / qualitative",
+   "rating": 0.35,
+   "order": 3
+  },
+  {
+   "field": "E03",
+   "id": "E03-4",
+   "label": "Not demonstrated",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "E04",
+   "id": "E04-1",
+   "label": "Multiple marquee clients",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "E04",
+   "id": "E04-2",
+   "label": "A few recognized clients",
+   "rating": 0.65,
+   "order": 2
+  },
+  {
+   "field": "E04",
+   "id": "E04-3",
+   "label": "Mostly SME / local",
+   "rating": 0.35,
+   "order": 3
+  },
+  {
+   "field": "E04",
+   "id": "E04-4",
+   "label": "None notable",
+   "rating": 0.15,
+   "order": 4
+  },
+  {
+   "field": "E05",
+   "id": "E05-1",
+   "label": "Extensive (publications, frameworks)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "E05",
+   "id": "E05-2",
+   "label": "Some (articles, talks)",
+   "rating": 0.6,
+   "order": 2
+  },
+  {
+   "field": "E05",
+   "id": "E05-3",
+   "label": "Minimal",
+   "rating": 0.3,
+   "order": 3
+  },
+  {
+   "field": "E05",
+   "id": "E05-4",
+   "label": "None",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "F01",
+   "id": "F01-1",
+   "label": "Saudi / GCC National",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "F01",
+   "id": "F01-2",
+   "label": "Western / premium international origin (UK, US, W.Europe, ANZ)",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "F01",
+   "id": "F01-3",
+   "label": "Other Arab / Levant national",
+   "rating": 0.65,
+   "order": 3
+  },
+  {
+   "field": "F01",
+   "id": "F01-4",
+   "label": "Other international origin (APAC, South Asia & other)",
+   "rating": 0.45,
+   "order": 4
+  },
+  {
+   "field": "F01",
+   "id": "F01-5",
+   "label": "International non-resident, no GCC base",
+   "rating": 0.3,
+   "order": 5
+  },
+  {
+   "field": "F02",
+   "id": "F02-1",
+   "label": "Arabic + English + others",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "F02",
+   "id": "F02-2",
+   "label": "Arabic + English",
+   "rating": 0.9,
+   "order": 2
+  },
+  {
+   "field": "F02",
+   "id": "F02-3",
+   "label": "English only",
+   "rating": 0.55,
+   "order": 3
+  },
+  {
+   "field": "F02",
+   "id": "F02-4",
+   "label": "Arabic only",
+   "rating": 0.5,
+   "order": 4
+  },
+  {
+   "field": "F02",
+   "id": "F02-5",
+   "label": "Other languages only",
+   "rating": 0.25,
+   "order": 5
+  },
+  {
+   "field": "F03",
+   "id": "F03-1",
+   "label": "Fully flexible (domestic + intl)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "F03",
+   "id": "F03-2",
+   "label": "Regional / GCC",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "F03",
+   "id": "F03-3",
+   "label": "Domestic only",
+   "rating": 0.55,
+   "order": 3
+  },
+  {
+   "field": "F03",
+   "id": "F03-4",
+   "label": "Limited",
+   "rating": 0.3,
+   "order": 4
+  },
+  {
+   "field": "F03",
+   "id": "F03-5",
+   "label": "Not willing",
+   "rating": 0.1,
+   "order": 5
+  },
+  {
+   "field": "F04",
+   "id": "F04-1",
+   "label": "Onsite + Virtual + Hybrid (flexible)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "F04",
+   "id": "F04-2",
+   "label": "Onsite primarily",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "F04",
+   "id": "F04-3",
+   "label": "Hybrid",
+   "rating": 0.75,
+   "order": 3
+  },
+  {
+   "field": "F04",
+   "id": "F04-4",
+   "label": "Virtual only",
+   "rating": 0.55,
+   "order": 4
+  },
+  {
+   "field": "F04",
+   "id": "F04-5",
+   "label": "Backend / remote support only",
+   "rating": 0.4,
+   "order": 5
+  },
+  {
+   "field": "G01",
+   "id": "G01-1",
+   "label": "Extensive (5+ yrs in KSA/GCC)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "G01",
+   "id": "G01-2",
+   "label": "Moderate (2-5 yrs)",
+   "rating": 0.75,
+   "order": 2
+  },
+  {
+   "field": "G01",
+   "id": "G01-3",
+   "label": "Some (under 2 yrs)",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "G01",
+   "id": "G01-4",
+   "label": "None but region-adjacent",
+   "rating": 0.3,
+   "order": 4
+  },
+  {
+   "field": "G01",
+   "id": "G01-5",
+   "label": "None",
+   "rating": 0.1,
+   "order": 5
+  },
+  {
+   "field": "G02",
+   "id": "G02-1",
+   "label": "Directly worked on Vision 2030 / giga-projects",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "G02",
+   "id": "G02-2",
+   "label": "Strong familiarity",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "G02",
+   "id": "G02-3",
+   "label": "Basic awareness",
+   "rating": 0.4,
+   "order": 3
+  },
+  {
+   "field": "G02",
+   "id": "G02-4",
+   "label": "None",
+   "rating": 0.15,
+   "order": 4
+  },
+  {
+   "field": "G03",
+   "id": "G03-1",
+   "label": "Strong active network",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "G03",
+   "id": "G03-2",
+   "label": "Moderate",
+   "rating": 0.65,
+   "order": 2
+  },
+  {
+   "field": "G03",
+   "id": "G03-3",
+   "label": "Limited",
+   "rating": 0.35,
+   "order": 3
+  },
+  {
+   "field": "G03",
+   "id": "G03-4",
+   "label": "None",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "G04",
+   "id": "G04-1",
+   "label": "High fluency (norms/protocol/compliance) + fluent business Arabic",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "G04",
+   "id": "G04-2",
+   "label": "Moderate fluency + conversational Arabic",
+   "rating": 0.65,
+   "order": 2
+  },
+  {
+   "field": "G04",
+   "id": "G04-3",
+   "label": "Basic fluency + basic Arabic",
+   "rating": 0.35,
+   "order": 3
+  },
+  {
+   "field": "G04",
+   "id": "G04-4",
+   "label": "Low fluency / no Arabic",
+   "rating": 0.1,
+   "order": 4
+  },
+  {
+   "field": "H01",
+   "id": "H01-1",
+   "label": "Fully equipped & experienced",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "H01",
+   "id": "H01-2",
+   "label": "Capable",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "H01",
+   "id": "H01-3",
+   "label": "Limited",
+   "rating": 0.4,
+   "order": 3
+  },
+  {
+   "field": "H01",
+   "id": "H01-4",
+   "label": "Onsite only",
+   "rating": 0.2,
+   "order": 4
+  },
+  {
+   "field": "H02",
+   "id": "H02-1",
+   "label": "Advanced (AI / analytics tools)",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "H02",
+   "id": "H02-2",
+   "label": "Proficient",
+   "rating": 0.7,
+   "order": 2
+  },
+  {
+   "field": "H02",
+   "id": "H02-3",
+   "label": "Basic",
+   "rating": 0.4,
+   "order": 3
+  },
+  {
+   "field": "H02",
+   "id": "H02-4",
+   "label": "Minimal",
+   "rating": 0.15,
+   "order": 4
+  },
+  {
+   "field": "H03",
+   "id": "H03-1",
+   "label": "Insurance held & valid + NDA/data compliance fully signed",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "H03",
+   "id": "H03-2",
+   "label": "Willing to obtain insurance + agreeable to NDA/compliance",
+   "rating": 0.6,
+   "order": 2
+  },
+  {
+   "field": "H03",
+   "id": "H03-3",
+   "label": "No insurance / unwilling, or compliance concerns raised",
+   "rating": 0.15,
+   "order": 3
+  },
+  {
+   "field": "H04",
+   "id": "H04-1",
+   "label": "Highly competitive rate + excellent platform track record",
+   "rating": 1.0,
+   "order": 1
+  },
+  {
+   "field": "H04",
+   "id": "H04-2",
+   "label": "Market rate + good platform track record",
+   "rating": 0.72,
+   "order": 2
+  },
+  {
+   "field": "H04",
+   "id": "H04-3",
+   "label": "Premium but justified rate + average track record",
+   "rating": 0.5,
+   "order": 3
+  },
+  {
+   "field": "H04",
+   "id": "H04-4",
+   "label": "Above-market rate / below-average or flagged track record",
+   "rating": 0.2,
+   "order": 4
+  }
+ ],
+ "tiers": [
+  {
+   "id": "TC0",
+   "order": 0,
+   "min": 0,
+   "max": 0.5,
+   "code": "Not Certified",
+   "name": "Not Certified",
+   "badge": "\u2014",
+   "meaning": "Below minimum bar \u2014 talent pool / re-assessment pathway."
+  },
+  {
+   "id": "TC1",
+   "order": 1,
+   "min": 0.5,
+   "max": 0.65,
+   "code": "OCA",
+   "name": "OCA \u2014 OptimIQ Certified Associate (Bronze)",
+   "badge": "Bronze",
+   "meaning": "Entry-tier certified practitioner."
+  },
+  {
+   "id": "TC2",
+   "order": 2,
+   "min": 0.65,
+   "max": 0.8,
+   "code": "OCP",
+   "name": "OCP \u2014 OptimIQ Certified Professional (Silver)",
+   "badge": "Silver",
+   "meaning": "Standard certified practitioner; core empanelment tier."
+  },
+  {
+   "id": "TC3",
+   "order": 3,
+   "min": 0.8,
+   "max": 0.9,
+   "code": "OCSP",
+   "name": "OCSP \u2014 OptimIQ Certified Senior Practitioner (Gold)",
+   "badge": "Gold",
+   "meaning": "Senior tier; priority for complex/strategic mandates."
+  },
+  {
+   "id": "TC4",
+   "order": 4,
+   "min": 0.9,
+   "max": 1,
+   "code": "OCPP",
+   "name": "OCPP \u2014 OptimIQ Certified Principal Practitioner (Platinum)",
+   "badge": "Platinum",
+   "meaning": "Top tier; flagship / marquee mandates."
+  }
+ ],
+ "rates": [],
+ "cats": {
+  "A": "Eligibility Criterion",
+  "B": "Educational Qualification Fitment",
+  "C": "Industry Experience Fitment",
+  "D": "Consulting Experience Fitment",
+  "E": "Past Projects / Success Stories / Use Cases",
+  "F": "Demographics & Logistics",
+  "G": "GCC / Saudi Market & Cultural Fitment",
+  "H": "Digital Readiness, Compliance & Commercial"
+ }
+}

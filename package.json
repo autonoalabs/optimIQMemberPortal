@@ -1,0 +1,31 @@
+{
+  "name": "optimiq-consultus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OptimIQ Consultus - CTQ scoring portal (step 2 of the OptimIQ platform)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:check": "node scripts/db-check.mjs",
+    "db:create": "node scripts/db-create.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "node scripts/seed.mjs",
+    "db:setup": "node scripts/migrate.mjs && node scripts/seed.mjs",
+    "test": "node --test tests"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.2.14",
+    "mysql2": "^3.24.6",
+    "next": "^15.5.28",
+    "nodemailer": "^10.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  }
+}

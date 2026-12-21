@@ -1,0 +1,4 @@
+.profile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 20px 0 0; }
+.item { min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.item dt { margin-bottom: 7px; color: #687b74; font-size: 13px; font-weight: 650; }
+.item dd { margin: 0; color: var(--ink); font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
