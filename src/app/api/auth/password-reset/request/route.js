@@ -3,6 +3,7 @@ import { route, z } from '@/lib/api.js';
 import { q } from '@/lib/db.js';
 import { clientInfo } from '@/lib/auth/session.js';
 import { assertPasswordResetConfig, sendPasswordResetEmail } from '@/lib/auth/password-reset.js';
+import { redirectUrl } from '@/lib/auth/origin.js';
 
 const schema = z.object({ email: z.string().trim().toLowerCase().email().max(255) });
 const hash = (value) => createHash('sha256').update(value).digest('hex');
@@ -62,7 +63,7 @@ export async function POST(req) {
     body: JSON.stringify({ email: form.get('email') }),
   });
   const result = await requestReset(request);
-  const target = new URL('/forgot-password', req.url);
+  const target = redirectUrl(req, '/forgot-password');
   target.searchParams.set(result.ok ? 'sent' : 'error', '1');
   return Response.redirect(target, 303);
 }
