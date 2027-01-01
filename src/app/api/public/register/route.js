@@ -175,7 +175,7 @@ export const POST = route({ publicRoute: true, crossOrigin: true, apiKey: true, 
         await c.execute("INSERT IGNORE INTO user_selected_roles (user_id, scoring_role_id, origin) VALUES (?,?,'cta')", [userId, r.id]);
       }
     } else if (userType === 'firm') {
-      profileId = await insertProfile(c, 'cta_consulting_firms', { user_id: userId, organization_id: orgId, email }, p);
+      profileId = await insertProfile(c, 'cta_consulting_firms', { user_id: userId, organization_id: orgId, email: normEmail }, p);
     } else {
       profileId = await insertProfile(c, 'cta_client_leads', { user_id: userId, organization_id: orgId, email: normEmail }, p);
     }

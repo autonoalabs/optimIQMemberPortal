@@ -94,6 +94,7 @@ export const POST = route({ publicRoute: true, crossOrigin: true, apiKey: true, 
   });
 
   return { ok: true, publicId: ids.publicId, profileId: ids.profileId, redirect: '/login' };
+});
 
 export function OPTIONS(req) {
   const origin = req.headers.get('origin');
