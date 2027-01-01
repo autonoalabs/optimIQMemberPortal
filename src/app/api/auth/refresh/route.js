@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { rotateSession, endSession } from '@/lib/auth/session.js';
 import { homeFor } from '@/lib/rbac.js';
+import { redirectUrl } from '@/lib/auth/origin.js';
 
 // GET is used by the auth guard to silently renew an expired access token, then bounce back.
 export async function GET(req) {
@@ -9,9 +10,9 @@ export async function GET(req) {
   const user = await rotateSession();
   if (!user) {
     await endSession();
-    return NextResponse.redirect(new URL('/login', req.url));
+    return NextResponse.redirect(redirectUrl(req, '/login'));
   }
-  return NextResponse.redirect(new URL(safe, req.url));
+  return NextResponse.redirect(redirectUrl(req, safe));
 }
 
 export async function POST(req) {

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { verifyAccess, ACCESS_COOKIE, REFRESH_COOKIE } from './lib/auth/tokens.js';
+import { redirectUrl } from './lib/auth/origin.js';
 
 const PUBLIC = ['/login', '/forgot-password', '/reset-password', '/robots.txt', '/sitemap.xml', '/api/auth/login', '/api/auth/refresh', '/api/auth/logout', '/api/auth/password-reset/request', '/api/auth/password-reset/complete', '/api/public/register', '/api/public/interest', '/api/health'];
 
@@ -46,15 +47,15 @@ export async function middleware(req) {
     if (!claims) {
       if (isApi) return finish(NextResponse.json({ error: 'Not signed in' }, { status: 401 }));
       if (req.cookies.get(REFRESH_COOKIE)?.value) {
-        const u = new URL('/api/auth/refresh', req.url);
+        const u = redirectUrl(req, '/api/auth/refresh');
         u.searchParams.set('next', pathname + search);
         return finish(NextResponse.redirect(u));
       }
-      return finish(NextResponse.redirect(new URL('/login', req.url)));
+      return finish(NextResponse.redirect(redirectUrl(req, '/login')));
     }
     if (claims.mustChangePassword && !['/change-password', '/api/auth/change-password', '/api/auth/logout'].includes(pathname)) {
       if (isApi) return finish(NextResponse.json({ error: 'Change your temporary password to continue.' }, { status: 403 }));
-      return finish(NextResponse.redirect(new URL('/change-password', req.url)));
+      return finish(NextResponse.redirect(redirectUrl(req, '/change-password')));
     }
   }
 
