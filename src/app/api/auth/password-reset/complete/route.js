@@ -5,7 +5,7 @@ import { q, tx } from '@/lib/db.js';
 
 const schema = z.object({
   token: z.string().min(32).max(128),
-  password: z.string().min(10).max(100),
+  password: z.string().min(12).max(100),
 });
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 

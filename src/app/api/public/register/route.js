@@ -34,7 +34,7 @@ const consultant = z.object({
   otherLanguagesSpoken: optList,
   targetDayRateUsd: str(20),
   preferredEngagementTypes: optList,
-  linkedinProfileUrl: z.string().trim().url().max(255),
+  linkedinProfileUrl: z.string().trim().url().max(255).refine((u) => { try { return new URL(u).protocol === 'https:'; } catch { return false; } }, { message: 'URL must use HTTPS' }),
   weeksAvailableKsa: str(20),
 });
 
@@ -42,7 +42,7 @@ const consultant = z.object({
 const firm = z.object({
   firmLegalName: str(150),
   tradingName: opt(150),
-  firmWebsite: z.string().trim().url().max(255),
+  firmWebsite: z.string().trim().url().max(255).refine((u) => { try { return new URL(u).protocol === 'https:'; } catch { return false; } }, { message: 'URL must use HTTPS' }),
   firmType: oneOf('MBB', 'Big-4', 'Tier-2 (Regional / National)', 'Boutique', 'Regional Specialist', 'Independent Practice', 'Other'),
   yearFounded: oneOf('Before 2000', '2000–2010', '2011–2018', '2019–2023', '2024 or later').optional().nullable(),
   ksaRegisteredStatus: oneOf('Yes, fully registered (has a Commercial Registration/CR)', 'In progress', 'No, exploring options', 'Not applicable — we operate via a local partner'),
@@ -86,7 +86,7 @@ const client = z.object({
 
 const base = {
   email: z.string().trim().toLowerCase().email().max(255),
-  password: z.string().min(10).max(100),
+  password: z.string().min(12).max(100),
 };
 const schema = z.discriminatedUnion('userType', [
   z.object({ ...base, userType: z.literal('consultant'), profile: consultant }),
@@ -94,7 +94,8 @@ const schema = z.discriminatedUnion('userType', [
   z.object({ ...base, userType: z.literal('client'), profile: client }),
 ]);
 
-// Per-instance throttle: 10 sign-ups per IP per hour.
+// Per-instance throttle: 10 sign-ups per IP per hour. Bounded map to prevent unbounded memory growth.
+const MAX_IP_ENTRIES = 10000;
 const hits = new Map();
 function throttle(ip) {
   const now = Date.now();
@@ -102,11 +103,24 @@ function throttle(ip) {
   if (recent.length >= 10) throw new HttpError(429, 'Too many sign-ups, try again later');
   recent.push(now);
   hits.set(ip, recent);
+  if (hits.size > MAX_IP_ENTRIES) {
+    const oldest = hits.keys().next().value;
+    hits.delete(oldest);
+  }
 }
 
 const n = (v) => (v === undefined || v === '' ? null : v);
 const j = (v) => (v == null ? null : JSON.stringify(v));
 const camelToSnake = (s) => s.replace(/[A-Z]/g, (m) => `_${m.toLowerCase()}`);
+
+// Canonicalize mailbox: lowercase, strip Gmail dots and +tag suffixes.
+function normalizeEmail(email) {
+  const [local, domain] = String(email).toLowerCase().split('@');
+  if (!domain) return String(email).toLowerCase();
+  const isGmail = /^(gmail\.com|googlemail\.com)$/.test(domain);
+  let normLocal = isGmail ? local.replace(/\./g, '').split('+')[0] : local.split('+')[0];
+  return `${normLocal}@${domain}`;
+}
 
 // Inserts one row from a camelCase object, JSON-encoding arrays. Column names come only from the zod schema.
 async function insertProfile(c, table, extra, profile) {
@@ -123,8 +137,9 @@ async function insertProfile(c, table, extra, profile) {
 export const POST = route({ publicRoute: true, crossOrigin: true, apiKey: true, schema }, async ({ req, body }) => {
   throttle((req.headers.get('x-forwarded-for') || 'local').split(',')[0].trim());
   const { userType, email, password, profile: p } = body;
+  const normEmail = normalizeEmail(email);
 
-  const [dup] = await q('SELECT id FROM users WHERE email = ?', [email]);
+  const [dup] = await q('SELECT id, public_id FROM users WHERE email = ?', [normEmail]);
   if (dup) throw new HttpError(409, 'An account with this email already exists');
   const [role] = await q('SELECT id FROM roles WHERE code = ?', [userType]);
   const hash = await bcrypt.hash(password, 12);
@@ -141,18 +156,19 @@ export const POST = route({ publicRoute: true, crossOrigin: true, apiKey: true, 
       ]);
       orgId = o.insertId;
     }
+    const publicId = randomUUID();
     const [u] = await c.execute(
       `INSERT INTO users (public_id,email,password_hash,full_name,phone,country_of_origin,country_of_residence,
                           user_type,organization_id,source_system,must_change_password)
        VALUES (?,?,?,?,?,?,?,?,?,'cta',0)`,
-      [randomUUID(), email, hash, fullName, phone, n(p.nationality) ?? null, n(p.countryOfResidence) ?? null, userType, orgId]);
+      [publicId, normEmail, hash, fullName, phone, n(p.nationality) ?? null, n(p.countryOfResidence) ?? null, userType, orgId]);
     const userId = u.insertId;
     await c.execute('INSERT INTO user_roles (user_id, role_id) VALUES (?,?)', [userId, role.id]);
 
     let profileId;
     if (userType === 'consultant') {
       profileId = await insertProfile(c, 'cta_candidates',
-        { user_id: userId, contact_type: 'Email', contact_value: email }, p);
+        { user_id: userId, contact_type: 'Email', contact_value: normEmail }, p);
       // Roles chosen on the step-1 form become the consultant's selected roles.
       const [sr] = await c.query('SELECT id, name FROM ctq_scoring_roles WHERE name IN (?)', [p.roles]);
       for (const r of sr) {
@@ -161,17 +177,22 @@ export const POST = route({ publicRoute: true, crossOrigin: true, apiKey: true, 
     } else if (userType === 'firm') {
       profileId = await insertProfile(c, 'cta_consulting_firms', { user_id: userId, organization_id: orgId, email }, p);
     } else {
-      profileId = await insertProfile(c, 'cta_client_leads', { user_id: userId, organization_id: orgId, email }, p);
+      profileId = await insertProfile(c, 'cta_client_leads', { user_id: userId, organization_id: orgId, email: normEmail }, p);
     }
 
     await c.execute(
       `INSERT INTO cta_account_profiles (user_id, contact_type, contact_verified, registration_status, cta_roles, wizard_draft)
        VALUES (?,'Email',1,'submitted',?,?)`,
       [userId, userType === 'consultant' ? j(p.roles) : null, j({ profileTable: userType, profileId })]);
-    return { userId, profileId };
+    // Sync prospects: mark matching prospect rows as inactive on registration.
+    try {
+      await c.execute('UPDATE prospects SET status = ? WHERE email = ? AND status <> ?', ['inactive', normEmail, 'inactive']);
+    } catch { /* prospects table may not exist in all environments */ }
+
+    return { publicId, profileId };
   });
 
-  return { ok: true, userId: ids.userId, profileId: ids.profileId, redirect: '/login' };
+  return { ok: true, publicId: ids.publicId, profileId: ids.profileId, redirect: '/login' };
 });
 
 export function OPTIONS(req) {

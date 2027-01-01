@@ -15,9 +15,6 @@ const requestReset = route({ publicRoute: true, schema }, async ({ body }) => {
   assertPasswordResetConfig();
   const { ip } = await clientInfo();
   const emailHash = hash(body.email);
-  await q('DELETE FROM password_reset_tokens WHERE expires_at < UTC_TIMESTAMP() OR used_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY)');
-  await q('DELETE FROM password_reset_requests WHERE created_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 DAY)');
-  await q('INSERT INTO password_reset_requests (email_hash, request_ip) VALUES (?, ?)', [emailHash, ip]);
   const [limits] = await q(
     `SELECT
        SUM(email_hash = ?) AS email_count,
@@ -27,6 +24,7 @@ const requestReset = route({ publicRoute: true, schema }, async ({ body }) => {
     [emailHash, ip],
   );
   if (Number(limits.email_count || 0) > 5 || Number(limits.ip_count || 0) > 20) return genericResponse;
+  await q('INSERT INTO password_reset_requests (email_hash, request_ip) VALUES (?, ?)', [emailHash, ip]);
 
   const [user] = await q('SELECT id, email FROM users WHERE email = ? AND status = ? LIMIT 1', [body.email, 'active']);
   if (!user) return genericResponse;

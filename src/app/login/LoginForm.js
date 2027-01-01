@@ -7,6 +7,11 @@ export default function LoginForm({ passwordUpdated = false }) {
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+
+  function togglePassword() {
+    setPasswordVisible((prev) => !prev);
+  }
 
   async function submit(e) {
     e.preventDefault();
@@ -69,12 +74,12 @@ export default function LoginForm({ passwordUpdated = false }) {
         {fieldErrors.email && <p id="email-error" className={styles.error}>{fieldErrors.email}</p>}
         <div className={styles.passwordLabel}>
           <label htmlFor="password">Password</label>
-          <a href="/forgot-password">Forgot password?</a>
+          <button type="button" className={styles.pwToggle} aria-label="Show password" onClick={togglePassword}>●</button>
         </div>
         <input
           id="password"
           name="password"
-          type="password"
+          type={passwordVisible ? 'text' : 'password'}
           autoComplete="current-password"
           placeholder="Enter your password"
           required
@@ -83,6 +88,8 @@ export default function LoginForm({ passwordUpdated = false }) {
           aria-describedby={fieldErrors.password ? 'password-error' : undefined}
           onChange={() => setFieldErrors((current) => ({ ...current, password: undefined }))}
         />
+        <p className={styles.hint}>Minimum 12 characters</p>
+        <a href="/forgot-password" className={styles.forgotLink}>Forgot password?</a>
         {fieldErrors.password && <p id="password-error" className={styles.error}>{fieldErrors.password}</p>}
         {error && <p className={styles.error} role="alert">{error}</p>}
         <button className={styles.submit} disabled={busy} aria-busy={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>

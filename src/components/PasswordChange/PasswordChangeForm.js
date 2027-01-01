@@ -6,6 +6,9 @@ export default function PasswordChangeForm() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [pwVisible, setPwVisible] = useState(false);
+
+  function togglePw() { setPwVisible((p) => !p); }
 
   async function submit(event) {
     event.preventDefault();
@@ -46,11 +49,20 @@ export default function PasswordChangeForm() {
       <h1>Set your new password</h1>
       <p className={styles.intro}>A new password is required before you can continue to your workspace.</p>
       <label htmlFor="currentPassword">Temporary password</label>
-      <input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" required maxLength={100} />
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+        <input id="currentPassword" name="currentPassword" type={pwVisible ? 'text' : 'password'} autoComplete="current-password" required maxLength={100} style={{ paddingRight: 34 }} />
+        <button type="button" style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', fontSize: 14 }} aria-label="Show password" onClick={togglePw}>{pwVisible ? '🙈' : '👁'}</button>
+      </div>
       <label htmlFor="newPassword">New password</label>
-      <input id="newPassword" name="newPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={100} />
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+        <input id="newPassword" name="newPassword" type={pwVisible ? 'text' : 'password'} autoComplete="new-password" required minLength={12} maxLength={100} style={{ paddingRight: 34 }} />
+        <button type="button" style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', fontSize: 14 }} aria-label="Show password" onClick={togglePw}>{pwVisible ? '🙈' : '👁'}</button>
+      </div>
       <label htmlFor="confirmPassword">Confirm new password</label>
-      <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={100} />
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+        <input id="confirmPassword" name="confirmPassword" type={pwVisible ? 'text' : 'password'} autoComplete="new-password" required minLength={12} maxLength={100} style={{ paddingRight: 34 }} />
+        <button type="button" style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', fontSize: 14 }} aria-label="Show password" onClick={togglePw}>{pwVisible ? '🙈' : '👁'}</button>
+      </div>
       {error && <p className={styles.error} role="alert">{error}</p>}
       {message && <p className={styles.message} role="status">{message}</p>}
       <button type="submit" disabled={busy}>{busy ? 'Updating…' : 'Update password'}</button>

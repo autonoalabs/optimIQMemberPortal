@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import styles from './forbidden.module.css';
 
+export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Access denied | OptimIQ Consultus' };
+
 export default function Forbidden() {
   return (
     <main className={styles.wrap}>

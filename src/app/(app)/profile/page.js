@@ -3,6 +3,8 @@ import { q } from '@/lib/db.js';
 import { requirePage } from '@/lib/rbac.js';
 import styles from './profile.module.css';
 
+export const metadata = { title: 'Profile | OptimIQ Consultus' };
+
 const ACCOUNT_TYPES = {
   consultant: 'Consultant',
   firm: 'Consulting firm',

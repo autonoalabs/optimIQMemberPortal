@@ -48,20 +48,20 @@ export default function AccountMenu({ name, email, initials, dashboardHref, role
         <span className={styles.accountChevron} aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
       {open && (
-        <nav className={styles.accountMenu} id="account-menu" aria-label="Account options">
+        <nav className={styles.accountMenu} id="account-menu" aria-label="Account options" role="menu">
           <div className={styles.menuIdentity}>
             <strong>{name}</strong>
             <small>{email}</small>
             {selectedRoles.length > 0 && <small>Selected roles: {selectedRoles.join(', ')}</small>}
           </div>
-          <Link className={styles.menuLink} href="/profile" onClick={closeMenu}>My Profile</Link>
-          <Link className={styles.menuLink} href={dashboardHref} onClick={closeMenu}>Dashboard</Link>
+          <Link className={styles.menuLink} href="/profile" onClick={closeMenu} role="menuitem">My Profile</Link>
+          <Link className={styles.menuLink} href={dashboardHref} onClick={closeMenu} role="menuitem">Dashboard</Link>
           {roleAction && (
-            <Link className={styles.menuLink} href={roleAction.href} onClick={closeMenu}>
+            <Link className={styles.menuLink} href={roleAction.href} onClick={closeMenu} role="menuitem">
               {roleAction.label}
             </Link>
           )}
-          <div className={styles.menuDivider} />
+          <div className={styles.menuDivider} role="none" />
           <LogoutButton />
         </nav>
       )}

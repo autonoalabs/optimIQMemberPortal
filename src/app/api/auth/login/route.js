@@ -19,11 +19,21 @@ const LOCK_MIN = 15;
 export const POST = route({ publicRoute: true, schema }, async ({ body }) => {
   const { ip } = await clientInfo();
   const [recent] = await q(
-    `SELECT SUM(email = ?) e, COUNT(*) i FROM login_attempts
-      WHERE success = 0 AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? MINUTE) AND (email = ? OR ip = ?)`,
-    [body.email, LOCK_MIN, body.email, ip]);
-  if (Number(recent.e || 0) >= MAX_FAILS || Number(recent.i || 0) >= 20) {
-    throw new HttpError(429, 'Too many attempts. Please try again later.');
+    `SELECT COUNT(*) i FROM login_attempts
+      WHERE success = 0 AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? MINUTE) AND email = ? AND ip = ?`,
+    [LOCK_MIN, body.email, ip]);
+  const [emailFails] = await q(
+    `SELECT COUNT(*) i FROM login_attempts
+      WHERE success = 0 AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? MINUTE) AND email = ?`,
+    [LOCK_MIN, body.email]);
+  // Progressive backoff: lockout escalates with repeated failures from the same email+IP
+  const failCount = Number(recent.i || 0);
+  const lockMin = Math.min(LOCK_MIN * (1 + Math.floor(failCount / MAX_FAILS)), 60);
+  if (failCount >= MAX_FAILS) {
+    throw new HttpError(429, `Too many attempts. Please try again in ${lockMin} minutes.`);
+  }
+  if (Number(emailFails.i || 0) >= MAX_FAILS * 4) {
+    throw new HttpError(429, 'Too many attempts against this account. Please try again later.');
   }
 
   const [user] = await q('SELECT id, password_hash, user_type, status, locked_until, must_change_password FROM users WHERE email = ?', [body.email]);
@@ -33,10 +43,16 @@ export const POST = route({ publicRoute: true, schema }, async ({ body }) => {
   if (!user || !ok || user.status !== 'active' || locked) {
     await q('INSERT INTO login_attempts (email, ip, success) VALUES (?,?,0)', [body.email, ip]);
     if (user && !ok) {
+      const [fc] = await q(
+        `SELECT COUNT(*) i FROM login_attempts
+          WHERE success = 0 AND created_at > DATE_SUB(UTC_TIMESTAMP(), INTERVAL ? MINUTE) AND email = ? AND ip = ?`,
+        [LOCK_MIN, body.email, ip]);
+      const failCount = Number(fc.i || 0);
+      const lockMin = Math.min(LOCK_MIN * (1 + Math.floor(failCount / MAX_FAILS)), 60);
       await q(
         `UPDATE users SET failed_login_count = failed_login_count + 1,
-           locked_until = IF(failed_login_count + 1 >= ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? MINUTE), locked_until) WHERE id = ?`,
-        [MAX_FAILS, LOCK_MIN, user.id]);
+           locked_until = IF(failCount >= ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL ? MINUTE), locked_until) WHERE id = ?`,
+        [MAX_FAILS, lockMin, user.id]);
     }
     throw new HttpError(401, 'Invalid email or password');
   }

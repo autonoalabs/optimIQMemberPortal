@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifyAccess, ACCESS_COOKIE, REFRESH_COOKIE } from './lib/auth/tokens.js';
 
-const PUBLIC = ['/login', '/forgot-password', '/reset-password', '/api/auth/login', '/api/auth/refresh', '/api/auth/logout', '/api/auth/password-reset/request', '/api/auth/password-reset/complete', '/api/public/register', '/api/public/interest'];
+const PUBLIC = ['/login', '/forgot-password', '/reset-password', '/robots.txt', '/sitemap.xml', '/api/auth/login', '/api/auth/refresh', '/api/auth/logout', '/api/auth/password-reset/request', '/api/auth/password-reset/complete', '/api/public/register', '/api/public/interest', '/api/health'];
 
 function csp(nonce) {
   const dev = process.env.NODE_ENV !== 'production';
@@ -26,13 +26,19 @@ export async function middleware(req) {
 
   const finish = (res) => {
     res.headers.set('Content-Security-Policy', policy);
+    res.headers.set('Cross-Origin-Resource-Policy', 'same-origin');
     return res;
   };
 
-  if (pathname === '/') return finish(NextResponse.redirect(new URL('/home', req.url)));
-
   const isApi = pathname.startsWith('/api/');
   const open = PUBLIC.includes(pathname);
+
+  if (pathname === '/') {
+    if (open) return finish(NextResponse.next());
+    const at = req.cookies.get(ACCESS_COOKIE)?.value;
+    const claims = at && (await verifyAccess(at));
+    return finish(NextResponse.redirect(new URL(claims ? '/home' : '/login', req.url)));
+  }
 
   if (!open) {
     const at = req.cookies.get(ACCESS_COOKIE)?.value;

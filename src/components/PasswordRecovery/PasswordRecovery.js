@@ -7,6 +7,9 @@ export default function PasswordRecovery({ token = '', mode = 'request', sent = 
   const [message, setMessage] = useState(sent ? 'If an account exists for that email, recovery instructions will be sent.' : '');
   const [error, setError] = useState(requestError ? 'Unable to process the request. Please try again later.' : '');
   const [busy, setBusy] = useState(false);
+  const [pwVisible, setPwVisible] = useState(false);
+
+  function togglePw() { setPwVisible((p) => !p); }
 
   async function submit(event) {
     event.preventDefault();
@@ -68,9 +71,15 @@ export default function PasswordRecovery({ token = '', mode = 'request', sent = 
       {mode === 'reset' ? (
         <>
           <label htmlFor="password">New password</label>
-          <input id="password" name="password" type="password" autoComplete="new-password" minLength={10} maxLength={100} required />
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <input id="password" name="password" type={pwVisible ? 'text' : 'password'} autoComplete="new-password" minLength={12} maxLength={100} required style={{ paddingRight: 34 }} />
+            <button type="button" style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', fontSize: 14 }} aria-label="Show password" onClick={togglePw}>{pwVisible ? '🙈' : '👁'}</button>
+          </div>
           <label htmlFor="confirmPassword">Confirm new password</label>
-          <input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" minLength={10} maxLength={100} required />
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <input id="confirmPassword" name="confirmPassword" type={pwVisible ? 'text' : 'password'} autoComplete="new-password" minLength={12} maxLength={100} required style={{ paddingRight: 34 }} />
+            <button type="button" style={{ position: 'absolute', right: 6, background: 'none', border: 'none', cursor: 'pointer', fontSize: 14 }} aria-label="Show password" onClick={togglePw}>{pwVisible ? '🙈' : '👁'}</button>
+          </div>
         </>
       ) : (
         <>

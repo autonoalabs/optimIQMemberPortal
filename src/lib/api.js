@@ -38,7 +38,9 @@ export function route({ page = null, mode = 'read', schema = null, publicRoute =
       if (apiKey && req.method !== 'OPTIONS' && !validApiKey(req)) throw new HttpError(401, 'Invalid or missing API key');
       if (!apiKey && !['GET', 'HEAD'].includes(req.method) && !allowed) {
         const host = req.headers.get('host');
-        if (!reqOrigin || new URL(reqOrigin).host !== host) throw new HttpError(403, 'Bad origin');
+        let originHost;
+        try { originHost = new URL(reqOrigin || '').host; } catch { originHost = ''; }
+        if (!reqOrigin || originHost !== host) throw new HttpError(403, 'Bad origin');
       }
       let user = null;
       let perms = {};
@@ -54,7 +56,7 @@ export function route({ page = null, mode = 'read', schema = null, publicRoute =
       let body;
       if (schema) {
         const parsed = schema.safeParse(await req.json().catch(() => null));
-        if (!parsed.success) throw new HttpError(400, parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+        if (!parsed.success) throw new HttpError(400, 'Invalid input');
         body = parsed.data;
       }
       const params = ctx?.params ? await ctx.params : {};

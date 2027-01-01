@@ -9,8 +9,10 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
   const router = useRouter();
   const [step, setStep] = useState(Math.min(Math.max(initialStep, 1), Math.max(steps.length, 1)));
   const [answers, setAnswers] = useState(initialAnswers);
+  const [visitedSteps, setVisitedSteps] = useState(new Set([Math.min(Math.max(initialStep, 1), Math.max(steps.length, 1))]));
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [msgType, setMsgType] = useState('err');
   const firstQuestionRef = useRef(null);
   const firstQuestionGroupRef = useRef(null);
   const focusOnStepChange = useRef(false);
@@ -42,15 +44,26 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
     await api('/api/ctq/draft', { method: 'POST', body: { step: nextStep, answers: Object.fromEntries(Object.entries(answers).filter(([, v]) => v)) } });
   }
 
-  async function run(fn) {
-    setBusy(true); setMsg('');
-    try { await fn(); } catch (e) { setMsg(e.message); }
+  async function run(fn, type = 'err') {
+    setBusy(true); setMsg(''); setMsgType(type);
+    try { await fn(); } catch (e) { setMsg(e.message); setMsgType('err'); }
     setBusy(false);
   }
 
   const go = (delta) => run(async () => {
+    if (delta > 0) {
+      const curStep = steps[step - 1];
+      const missing = curStep.questions.filter((qn) => needed(qn) && !answers[qn.id]);
+      if (missing.length) {
+        setMsg('Please answer all required questions on this step before continuing.');
+        setMsgType('err');
+        setTimeout(() => focusFirstQuestion(), 0);
+        return;
+      }
+    }
     const n = Math.min(Math.max(step + delta, 1), steps.length);
     await save(n);
+    setVisitedSteps((prev) => new Set([...prev, n]));
     focusOnStepChange.current = n !== step;
     setStep(n);
   });
@@ -60,6 +73,7 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
       focusFirstQuestion();
       return;
     }
+    setVisitedSteps((prev) => new Set([...prev, index]));
     focusOnStepChange.current = true;
     setStep(index);
   }
@@ -67,7 +81,7 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
   const submit = () => run(async () => {
     await save(step);
     await api('/api/ctq/submit', { method: 'POST', body: {} });
-    router.replace(`/${segment}`);
+    router.replace(`/${segment}/ctq`);
     router.refresh();
   });
 
@@ -98,7 +112,7 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
         </div>
         <span className={submitted ? styles.submitted : styles.draft}><i />{submitted ? 'Submitted' : optional ? 'Optional' : 'Draft in progress'}</span>
       </header>
-      <div className={styles.notice}><span aria-hidden="true">i</span>{submitted ? 'Your answers are locked after submission.' : optional ? 'Only answer what you know. Each question is optional. You can update these details later.' : 'Your answers can be changed until final submission. Save a draft whenever you need to pause.'}</div>
+      <div className={styles.notice}><span aria-hidden="true">i</span>{submitted ? 'Your answers are locked after submission.' : optional ? 'Only answer what you know. Each question is optional. Once submitted, your answers are locked.' : 'Your answers can be changed until final submission. Save a draft whenever you need to pause.'}</div>
       <div className={styles.progress}>
         <div className={styles.progressTrack}><span style={{ width: `${progress}%` }} /></div>
         <div className={styles.progressCaption}><span>CTQ form progress</span><b>Step {step} of {steps.length}</b></div>
@@ -106,7 +120,7 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
       {!optional && <div className={styles.indicatorLegend}><b>Question indicators</b><span><i className={styles.requiredDot} />Required</span><span><i className={styles.recommendedDot} />Recommended</span><span><i className={styles.optionalDot} />Optional</span></div>}
       <ol className={styles.steps}>
         {steps.map((s, i) => (
-          <li key={s.code} className={i + 1 === step ? styles.on : stepDone(s) ? styles.done : ''}>
+          <li key={s.code} className={i + 1 === step ? styles.on : (visitedSteps.has(i + 1) && stepDone(s)) ? styles.done : ''}>
             <button type="button" onClick={() => selectStep(i + 1)} disabled={busy}>Step {i + 1}</button>
           </li>
         ))}
@@ -135,10 +149,10 @@ export default function CtqStepper({ title, formTitle, scored, optional = false,
           </fieldset>
         ))}
       </div>
-      {msg && <p className={styles.err} role="alert">{msg}</p>}
+      {msg && <p className={styles[msgType]} role={msgType === 'err' ? 'alert' : 'status'}>{msg}</p>}
       {!submitted && <div className={styles.actions}>
         {!optional && <button className={styles.ghost} disabled={busy || step === 1} onClick={() => go(-1)}>Back</button>}
-        {canWrite && <button className={styles.ghost} disabled={busy} onClick={() => run(async () => { await save(step); setMsg('Draft saved'); })}>Save draft</button>}
+        {canWrite && <button className={styles.ghost} disabled={busy} onClick={() => run(async () => { await save(step); setMsg('Draft saved'); setMsgType('ok'); }, 'ok')}>Save draft</button>}
         {optional && <button className={styles.ghost} disabled={busy} onClick={() => { router.replace(`/${segment}`); router.refresh(); }}>Skip for now</button>}
         {!last
           ? <button className={styles.primary} disabled={busy} onClick={() => go(1)}>Save &amp; continue</button>

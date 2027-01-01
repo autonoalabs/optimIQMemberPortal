@@ -10,5 +10,12 @@ export default async function ChangePasswordPage() {
   const user = await getSessionUser();
   if (!user) redirect('/login');
   if (!user.must_change_password) redirect('/home');
-  return <main className={styles.page}><PasswordChangeForm /></main>;
+  return (
+    <main className={styles.page}>
+      <div className={styles.brand} aria-label="OptimIQ Consultus">
+        <img src="/logo.png" alt="OptimIQ Consultus" className={styles.logo} />
+      </div>
+      <PasswordChangeForm />
+    </main>
+  );
 }

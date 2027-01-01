@@ -14,21 +14,20 @@ export const POST = route({ schema }, async ({ user, body }) => {
     [user.id, 'active'],
   );
   if (!record) throw new HttpError(401, 'Your session has expired. Sign in again.');
-  if (!record.must_change_password) throw new HttpError(409, 'A temporary password is not pending for this account.');
   if (!(await bcrypt.compare(body.currentPassword, record.password_hash))) {
-    throw new HttpError(400, 'The temporary password is incorrect.');
+    throw new HttpError(400, 'The current password is incorrect.');
   }
   if (await bcrypt.compare(body.newPassword, record.password_hash)) {
-    throw new HttpError(400, 'Choose a password different from your temporary password.');
+    throw new HttpError(400, 'Choose a password different from your current password.');
   }
 
   const passwordHash = await bcrypt.hash(body.newPassword, 12);
   await tx(async (conn) => {
     const [updated] = await conn.execute(
-      'UPDATE users SET password_hash = ?, must_change_password = 0, failed_login_count = 0, locked_until = NULL WHERE id = ? AND must_change_password = 1',
+      'UPDATE users SET password_hash = ?, must_change_password = 0, failed_login_count = 0, locked_until = NULL WHERE id = ?',
       [passwordHash, user.id],
     );
-    if (!updated.affectedRows) throw new HttpError(409, 'The temporary password has already been replaced.');
+    if (!updated.affectedRows) throw new HttpError(409, 'The password has already been replaced.');
     await conn.execute(
       'UPDATE refresh_tokens SET revoked_at = UTC_TIMESTAMP() WHERE user_id = ? AND revoked_at IS NULL',
       [user.id],
